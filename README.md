@@ -38,7 +38,7 @@ borde y píxeles de carácter con valores anómalos.
 1. **Preprocesamiento**
    - Trabajar con la **componente roja**: en ella el logo de la UE es tan oscuro como los caracteres.
    - Antes de binarizar, filtro de **Gauss 9×9** y **dilatación 5×5** (tamaños para una imagen de
-     175×1092; se escalan según el tamaño de cada imagen). Así los píxeles oscuros de ruido no se
+     175×1092; se escalan con `s = columnas / 1092`). Así los píxeles oscuros de ruido no se
      cuentan como carácter.
 2. **Binarización**: comparar, en las imágenes de entrenamiento, estas estrategias y elegir la que
    mejor funcione:

@@ -4,3 +4,5 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .vscode/
+Fase1_SegmentacionCaracteres.ipynb
+Fase2_ReconocimientoCaracteres.ipynb
