@@ -1,3 +1,4 @@
+import os
 import cv2
 import numpy as np
 
@@ -5,7 +6,10 @@ from funcion_correlacion_entre_matrices import funcion_correlacion_entre_matrice
 
 CARACTERES = '0123456789ABCDFGHKLNRSTXYZ'
 ANGULOS = [-9, -6, -3, 0, 3, 6, 9]
-RUTA_PLANTILLAS = '../Trabajo_SegmentacionReconocimientoCaracteresMatriculas(1)/Material_Imagenes_Plantillas/00_Plantillas/plantillas.npz'
+
+# Ruta relativa a este archivo, para que funcione se ejecute desde donde se ejecute
+CARPETA = os.path.dirname(os.path.abspath(__file__))
+RUTA_PLANTILLAS = os.path.join(CARPETA, 'datos', 'Material_Imagenes_Plantillas', '00_Plantillas', 'plantillas.npz')
 
 
 def funcion_reconoce_caracteres_matricula(IsegEtiq, numObjetos, contornos):

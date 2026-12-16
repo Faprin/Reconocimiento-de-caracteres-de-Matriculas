@@ -15,7 +15,7 @@ original, el centroide y el *bounding box* de cada carácter, y como título la 
 
 ## Material
 
-El material lo facilita el profesor (no está en este repositorio):
+El material lo facilita el profesor y está copiado en `datos/Material_Imagenes_Plantillas/`. Las 20 fotos de la ampliación están en `datos/Imagenes_Ampliacion/`. Todas las rutas son relativas a esta carpeta, así que el proyecto funciona en cuanto se descomprime.
 
 | Carpeta | Contenido |
 |---|---|
@@ -77,7 +77,7 @@ el carácter reconocido es el de la plantilla con la correlación más alta (sob
 ## Ampliación: segmentación de la placa
 
 La ampliación es opcional. Añade una etapa previa `funcion_segmenta_placa` que recorta la placa a
-partir de la foto completa del coche (imágenes en `AmpliacionTrabajoVC_SegmentacionPlaca/Imagenes`).
+partir de la foto completa del coche (imágenes en `datos/Imagenes_Ampliacion`).
 Se basa en proyecciones sobre la componente horizontal del gradiente:
 
 1. **Imagen de trabajo**: reducir a 120 columnas, pasar a intensidad y aplicar `Ilog = 100 + 20·log(I+1)`.
@@ -109,6 +109,22 @@ representa_resultados_segmentacion_reconocimiento(Ic_placa, prediccion, centroid
 ```
 
 Con `flagFiguras=True`, la segmentación abre ventanas con todas las figuras intermedias.
+
+El flujo completo está en `funcion_reconocer_caracteres_completo.py`, que importa las funciones anteriores:
+
+```python
+from funcion_reconocer_caracteres_completo import funcion_reconocer_caracteres_completo
+
+# Foto del coche (ampliación): recorta la placa, segmenta, reconoce y representa
+prediccion, angulos, datos = funcion_reconocer_caracteres_completo('datos/Imagenes_Ampliacion/09.JPG')
+
+# Placa ya recortada (training y test de la parte obligatoria)
+prediccion, angulos, datos = funcion_reconocer_caracteres_completo(
+    'datos/Material_Imagenes_Plantillas/02_Test/Test_01.jpg', recortar_placa=False)
+```
+
+También se puede ejecutar desde la terminal: `python funcion_reconocer_caracteres_completo.py` procesa
+las 20 fotos de la ampliación, o las fotos que se le pasen como argumentos.
 
 ## Evaluación y entrega
 
